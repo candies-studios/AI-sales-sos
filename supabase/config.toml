@@ -1,0 +1,30 @@
+# Merge these [functions.*] blocks into your existing supabase/config.toml.
+# All user-facing functions verify the Supabase JWT at the gateway AND re-check membership in code.
+# The worker is called by pg_cron with a shared secret header instead of a user JWT.
+
+[functions.ls-search]
+verify_jwt = true
+[functions.ls-prospects-save]
+verify_jwt = true
+[functions.ls-job]
+verify_jwt = true
+[functions.ls-job-worker]
+verify_jwt = false
+[functions.ls-find-contacts]
+verify_jwt = true
+[functions.ls-enrich]
+verify_jwt = true
+[functions.ls-verify]
+verify_jwt = true
+[functions.ls-score]
+verify_jwt = true
+[functions.ls-crm-transfer]
+verify_jwt = true
+[functions.ls-outreach]
+verify_jwt = true
+[functions.ls-import]
+verify_jwt = true
+[functions.ls-providers]
+verify_jwt = true
+[functions.ls-admin]
+verify_jwt = true
