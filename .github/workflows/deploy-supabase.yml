@@ -1,0 +1,25 @@
+name: Deploy Supabase functions
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["supabase/functions/**"]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: rnkfmmqdmxgdulskquno
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Prepare config
+        run: |
+          sed -i 's/verify_jwt = true/verify_jwt = false/' supabase/config.toml
+          grep -q '^project_id' supabase/config.toml || sed -i "1i project_id = \"$PROJECT_REF\"" supabase/config.toml
+      - name: Deploy all functions
+        run: supabase functions deploy --project-ref $PROJECT_REF --no-verify-jwt --use-api
