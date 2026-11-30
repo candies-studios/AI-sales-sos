@@ -23,7 +23,7 @@ A multi-tenant lead sourcing module for **AI SalesOS** (React + Supabase). It fi
 ```bash
 npm install
 cp .env.example .env            # fill VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY
-supabase link --project-ref <ref>
+supabase link --project-ref rnkfmmqdmxgdulskquno
 supabase db push                # applies the 4 migrations
 supabase secrets set --env-file supabase/.env   # ANTHROPIC_API_KEY, APOLLO_API_KEY, … (see .env.example)
 supabase functions deploy       # deploys all ls-* functions

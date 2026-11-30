@@ -10,7 +10,7 @@ const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1, ref
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter><App /></BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "")}><App /></BrowserRouter>
     </QueryClientProvider>
   </React.StrictMode>,
 );

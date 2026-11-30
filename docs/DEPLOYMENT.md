@@ -3,7 +3,7 @@
 ## 1. Database
 
 ```bash
-supabase link --project-ref <ref>
+supabase link --project-ref rnkfmmqdmxgdulskquno
 supabase db push        # 4 migrations: core, RLS+functions, seed, cron
 ```
 
@@ -79,3 +79,14 @@ The idempotency key (`order-123`) makes webhook retries safe. For plan changes, 
 * **Provider outage:** jobs back off and retry. Interactive search shows a per-provider error but still returns results from the other providers.
 * **Data retention:** raw provider payloads are purged after 180 days, search caches after 24 hours. Deleting a company cascades to its contacts, scores, enrichment and verifications. For erasure requests, delete the contact and add the email or phone to `suppression_list` with reason `legal_request`.
 * **Monitoring:** Super Admin → Overview shows provider requests, error rate, latency and cost. The audit log covers every admin and data action.
+
+## 7. Hosting the frontend on GitHub Pages
+
+GitHub Pages can't run the Vite source directly. The page must be **built** first, otherwise you get a blank page.
+
+1. Repo → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. The Supabase URL and publishable key are already in `.env.production` (public values; RLS protects the data).
+3. Push to `main` (or run **Actions → Deploy to GitHub Pages → Run workflow**).
+
+The workflow (`.github/workflows/deploy-pages.yml`) builds with the correct `/<repo-name>/` base path and adds a `404.html` fallback so deep links work.
+Pages only hosts the frontend. The database and Edge Functions still have to be deployed to Supabase (sections 1–3).

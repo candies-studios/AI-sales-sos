@@ -4,7 +4,8 @@ import { HttpError } from "./http.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
+// Projects on the new API keys expose SUPABASE_PUBLISHABLE_KEY; older ones SUPABASE_ANON_KEY.
+const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") ?? Deno.env.get("SUPABASE_PUBLISHABLE_KEY")!;
 
 /** Service-role client: bypasses RLS. Only use after authorisation checks. */
 export const admin: SupabaseClient = createClient(SUPABASE_URL, SERVICE_ROLE, {
