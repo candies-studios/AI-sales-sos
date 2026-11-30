@@ -41,6 +41,6 @@ jobs:
           for f in supabase/functions/ls-*/; do
             name=$(basename "$f")
             echo "::group::Deploying $name"
-            supabase functions deploy "$name" --project-ref "$PROJECT_REF" --no-verify-jwt
+            supabase functions deploy "$name" --project-ref "$PROJECT_REF" --no-verify-jwt --yes
             echo "::endgroup::"
           done
