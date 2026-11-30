@@ -14,12 +14,33 @@ jobs:
       PROJECT_REF: rnkfmmqdmxgdulskquno
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check access token
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then
+            echo "::error::GitHub secret SUPABASE_ACCESS_TOKEN is missing. Add it under Settings > Secrets and variables > Actions (name must match exactly)."
+            exit 1
+          fi
+          echo "Token found."
+
       - uses: supabase/setup-cli@v1
         with:
           version: latest
-      - name: Prepare config
+
+      - name: Write clean config
         run: |
-          sed -i 's/verify_jwt = true/verify_jwt = false/' supabase/config.toml
-          grep -q '^project_id' supabase/config.toml || sed -i "1i project_id = \"$PROJECT_REF\"" supabase/config.toml
-      - name: Deploy all functions
-        run: supabase functions deploy --project-ref $PROJECT_REF --no-verify-jwt --use-api
+          echo "project_id = \"$PROJECT_REF\"" > supabase/config.toml
+          for f in supabase/functions/ls-*/; do
+            name=$(basename "$f")
+            printf '\n[functions.%s]\nverify_jwt = false\n' "$name" >> supabase/config.toml
+          done
+          cat supabase/config.toml
+
+      - name: Deploy functions
+        run: |
+          for f in supabase/functions/ls-*/; do
+            name=$(basename "$f")
+            echo "::group::Deploying $name"
+            supabase functions deploy "$name" --project-ref "$PROJECT_REF" --no-verify-jwt
+            echo "::endgroup::"
+          done
